@@ -11,8 +11,7 @@
                         <div class="flex items-center">
                             <div class="flex items-center">
                                 <h3 class="font-bold">{{ avatar.name || 'Admin' }}</h3>
-                                <img src="https://api.iconify.design/mage:verified-check-fill.svg?color=%230ac2ff"
-                                    width="20" alt="Verified" class="ml-1">
+                                <Icon name="mage:verified-check-fill" class="text-[#0ac2ff]" />
                             </div>
                             <span class="text-gray-600 text-sm mx-2">{{ formatDate(record.created_at) }} UTC</span>
                         </div>
@@ -94,7 +93,7 @@
         <div class="absolute top-2 right-2 hidden group-hover:block">
             <div class="flex justify-end relative">
                 <button class="cursor-pointer" @click="dropdown_box = !dropdown_box">
-                    <img src="https://api.iconify.design/tabler:dots-vertical.svg" width="20px">
+                    <Icon name="tabler:dots-vertical" size="20px" />
                 </button>
                 <div v-if="dropdown_box" class="absolute w-45 bg-white p-3 z-20 rounded-lg top-5 shadow-md right-0">
                     <h3 class="text-sm w-full border-b border-gray-200 pb-1 mb-1">Action</h3>
@@ -104,8 +103,7 @@
                     <button
                         class="cursor-pointer flex items-center justify-center px-4 py-2 w-full bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-colors"
                         @click="dropdown = true">
-                        <img src="https://api.iconify.design/material-symbols:delete-forever-outline-sharp.svg?color=%23ffffff"
-                            width="18px">
+                        <Icon name="material-symbols:delete-forever-outline-sharp" class="text-white" width="10px" />
                         <span class="ml-1 text-sm">Delete</span>
                     </button>
                 </div>

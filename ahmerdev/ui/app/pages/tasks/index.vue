@@ -13,7 +13,7 @@
                     <button @click="create_task = !create_task"
                         class="flex items-center bg-black text-white py-1 px-3 rounded-lg font-semibold cursor-pointer">
                         <span class="mr-2">Add task</span>
-                        <img src="https://api.iconify.design/material-symbols:add-2.svg?color=%23ffffff" width="18px">
+                        <Icon name="material-symbols:add-2" class="text-white" />
                     </button>
                 </div>
             </div>
@@ -21,7 +21,7 @@
                 class="border z-50 bg-green-600/30 backdrop-blur-xl border-green-600 min-w-87.5 text-green-600 rounded-lg fixed bottom-4 left-[40%]">
                 <div class="p-4 text-center w-full h-full relative">
                     <button class="absolute top-1 right-1 z-10" @click="success_message = ''">
-                        <img src="https://api.iconify.design/basil:cross-solid.svg?color=%23e01b24" width="25px">
+                        <Icon name="basil:cross-solid" class="text-[#e01b24]" />
                     </button>
                     <p>{{ success_message }}</p>
                 </div>

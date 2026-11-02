@@ -73,12 +73,11 @@
                     <div class="flex items-center gap-2">
                         <span class="font-semibold text-sm">{{ project.title }}</span>
                         <a v-if="project.github_link" :href="project.github_link" target="_blank" class="inline-block">
-                            <img src="https://api.iconify.design/skill-icons:github-dark.svg" width="16" alt="GitHub">
+                            <Icon name="skill-icons:github-dark" size="16px" />
                         </a>
                         <a v-if="project.working_link" :href="project.working_link" target="_blank"
                             class="inline-block">
-                            <img src="https://api.iconify.design/pepicons-pop:internet.svg?color=%231a1a19" width="19"
-                                alt="Website">
+                            <Icon name="pepicons-pop:internet" class="text-[#1a1a19]" size="19px" />
                         </a>
                     </div>
                     <span class="text-xs font-semibold">{{ project.start }} - {{ project.end == '' ? 'Present' :
