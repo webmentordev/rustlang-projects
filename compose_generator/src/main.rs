@@ -1,4 +1,4 @@
-use anyhow::{Result, bail};
+use anyhow::{Context, Result, bail};
 use rand::seq::IndexedRandom;
 use std::{env, io::Write, net::TcpListener};
 
@@ -47,10 +47,8 @@ fn main() -> Result<()> {
         bail!("Invalid platform: {arg}");
     };
 
-    let port = match get_available_port(&platform) {
-        Some(port) => port,
-        None => bail!("No available port found"),
-    };
+    let port =
+        get_available_port(&platform).ok_or_else(|| anyhow::anyhow!("No available port found"))?;
 
     generate_compose(platform, port)?;
 
@@ -58,7 +56,8 @@ fn main() -> Result<()> {
 }
 
 fn generate_compose(platform: Platform, port: u16) -> Result<()> {
-    let mut file = std::fs::File::create_new("./compose.yml")?;
+    let mut file = std::fs::File::create_new("./compose.yml")
+        .context("compose.yml already exists or can't be created")?;
     let content = match platform {
         Platform::Mysql => get_mysql(port),
         Platform::Pgsql => get_pgsql(port),
@@ -76,26 +75,36 @@ fn generate_password(length: usize) -> String {
 }
 
 fn get_pgsql(port: u16) -> String {
-    let password = generate_password(15);
+    let password = generate_password(24);
+    println!("==============");
+    println!("Database: pg_db");
+    println!("User: pg_user");
+    println!("Password: {}", password);
+    println!("IPAddr: 127.0.0.1:{}", port);
+    println!("==============");
     format!(
         r#"services:
-        pgdb_db:
-            image: postgres:latest
-            restart: always
-            environment:
-                POSTGRES_DB: pg_db
-                POSTGRES_USER: pg_user
-                POSTGRES_PASSWORD: '{password}'
-            ports:
+    pgdb_db:
+        image: postgres:18
+        restart: always
+        environment:
+            POSTGRES_DB: pg_db
+            POSTGRES_USER: pg_user
+            POSTGRES_PASSWORD: '{password}'
+        ports:
             - 127.0.0.1:{port}:5432
-            volumes:
+        volumes:
             - ./db_pgdb:/var/lib/postgresql
-    "#,
+"#
     )
 }
 
 fn get_redis(port: u16) -> String {
     let password = generate_password(15);
+    println!("==============");
+    println!("Password: {}", password);
+    println!("IPAddr: 127.0.0.1:{}", port);
+    println!("==============");
     format!(
         r#"services:
     redis_db:
@@ -111,11 +120,17 @@ fn get_redis(port: u16) -> String {
 }
 
 fn get_mysql(port: u16) -> String {
-    let password = generate_password(15);
+    let password = generate_password(24);
+    println!("==============");
+    println!("Database: mysql_db");
+    println!("User: mysql_user");
+    println!("Password: {}", password);
+    println!("IPAddr: 127.0.0.1:{}", port);
+    println!("==============");
     format!(
         r#"services:
     mysql_db:
-        image: mysql:latest
+        image: mysql:8.4
         restart: always
         environment:
             MYSQL_DATABASE: mysql_db
