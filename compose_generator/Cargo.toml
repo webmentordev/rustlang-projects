@@ -1,0 +1,19 @@
+[package]
+name = "compose_generator"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+rand = "0.10.4"
+
+[[bin]]
+name = "gen_compose"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

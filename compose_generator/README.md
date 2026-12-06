@@ -1,0 +1,1 @@
+This program generates Mysql, Postgres & redis compose.yml for docker compose
